@@ -1,0 +1,15 @@
+# Entorno virtual
+venv/
+
+# Archivos de base de datos local
+db.sqlite3
+
+# Archivos estáticos recolectados
+staticfiles/
+
+# Configuración sensible
+.env
+
+# Caché Python
+__pycache__/
+*.pyc

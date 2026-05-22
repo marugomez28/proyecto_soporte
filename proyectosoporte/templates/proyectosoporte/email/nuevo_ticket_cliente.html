@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #1a5276; }
+        .datos { margin: 20px 0; }
+        .btn { display: inline-block; padding: 10px 20px; background-color: #1a5276; color: #ffffff; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>¡Hemos recibido tu solicitud!</h2>
+        <div class="datos">
+            <p><strong>Código de seguimiento:</strong> {{ ticket.codigo_ticket }}</p>
+            <p><strong>Proyecto:</strong> {{ ticket.proyecto }}</p>
+            <p><strong>Descripción:</strong> {{ ticket.comentario }}</p>
+        </div>
+        <p>Puedes consultar el estado de tu ticket en el siguiente enlace:</p>
+        <p>
+            <a href="http://72.62.175.236/soporte/consulta/" class="btn">Consultar Estado</a>
+        </p>
+        <p>Tu código de ticket es <strong>{{ ticket.codigo_ticket }}</strong>. Úsalo para ver las actualizaciones.</p>
+    </div>
+</body>
+</html>

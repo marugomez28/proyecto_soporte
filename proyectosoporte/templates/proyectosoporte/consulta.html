@@ -1,0 +1,47 @@
+{% extends 'proyectosoporte/base.html' %}
+{% block title %}Consultar Ticket{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h3 class="text-center">Consultar Estado de Ticket</h3>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Correo electrónico</label>
+                        <input type="email" name="email" class="form-control" value="{{ email|default:'' }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text" name="telefono" class="form-control" value="{{ telefono|default:'' }}">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                </form>
+                <p class="text-muted small mt-2">Ingresa al menos un dato (correo o teléfono)</p>
+            </div>
+        </div>
+
+        {% if resultados is not None %}
+        <div class="mt-4">
+            {% if resultados %}
+                <h5>Tickets encontrados ({{ resultados|length }})</h5>
+                <ul class="list-group">
+                    {% for ticket in resultados %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ ticket.codigo_ticket }}</strong> - {{ ticket.proyecto }}<br>
+                            <small class="text-muted">{{ ticket.estado }} | {{ ticket.creado|date:"M d, Y" }}</small>
+                        </div>
+                        <a href="{% url 'proyectosoporte:detalle' ticket.codigo_ticket %}" class="btn btn-sm btn-outline-primary">Ver</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="alert alert-warning">No se encontraron tickets con esos datos.</div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

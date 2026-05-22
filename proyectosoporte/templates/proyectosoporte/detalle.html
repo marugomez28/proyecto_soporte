@@ -1,0 +1,38 @@
+{% extends 'proyectosoporte/base.html' %}
+{% block title %}Ticket {{ ticket.codigo_ticket }}{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow">
+            <div class="card-body">
+                <h2 class="card-title">{{ ticket.codigo_ticket }} - {{ ticket.proyecto }}</h2>
+                <p><strong>Estado:</strong> <span class="badge bg-{% if ticket.estado == 'activo' %}success{% elif ticket.estado == 'pendiente' %}warning{% elif ticket.estado == 'terminado' %}secondary{% else %}danger{% endif %}">{{ ticket.estado }}</span></p>
+                <p><strong>Creado:</strong> {{ ticket.creado|date:"d/m/Y H:i" }}</p>
+                <hr>
+                <h5>Comentarios</h5>
+                <div class="list-group mb-3">
+                    {% for comentario in ticket.comentarios.all %}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <strong>{{ comentario.get_autor_display }}</strong>
+                            <small>{{ comentario.creado|date:"d/m/Y H:i" }}</small>
+                        </div>
+                        <p class="mb-0">{{ comentario.contenido }}</p>
+                    </div>
+                    {% empty %}
+                    <p class="text-muted">Aún no hay comentarios.</p>
+                    {% endfor %}
+                </div>
+                <h5>Añadir comentario</h5>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <textarea name="contenido" class="form-control" rows="3" placeholder="Escribe tu mensaje..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enviar comentario</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

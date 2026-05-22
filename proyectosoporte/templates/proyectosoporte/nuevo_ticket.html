@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #1a5276; }
+        .datos { margin: 20px 0; }
+        .datos p { margin: 5px 0; }
+        .comentario { background-color: #f8f9fa; padding: 15px; border-left: 4px solid #1a5276; }
+        .btn { display: inline-block; padding: 10px 20px; background-color: #1a5276; color: #ffffff; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Nuevo Ticket de Soporte</h2>
+        <div class="datos">
+            <p>Un cliente genero un soporte</p>
+            <p><strong>Código:</strong> {{ ticket.codigo_ticket }}</p>
+            <p><strong>Cliente:</strong> {{ ticket.nombre }}</p>
+            <p><strong>Email:</strong> {{ ticket.email }}</p>
+            <p><strong>Teléfono:</strong> {{ ticket.telefono|default:"No proporcionado" }}</p>
+            <p><strong>Proyecto:</strong> {{ ticket.proyecto }}</p>
+        </div>
+        <div class="comentario">
+            <strong>Descripción:</strong>
+            <p>{{ ticket.comentario }}</p>
+        </div>
+        <p style="margin-top: 20px;">
+            <a href="http://72.62.175.236/admin/" class="btn">Consultar estado</a>
+        </p>
+    </div>
+</body>
+</html>
